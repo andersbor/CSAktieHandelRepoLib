@@ -10,33 +10,35 @@
             aktieHandler.Add(new AktieHandel { Id = nextId++, Navn = "Apple", Antal = 10, Pris = 150.00m });
             aktieHandler.Add(new AktieHandel { Id = nextId++, Navn = "Microsoft", Antal = 5, Pris = 250.00m });
             aktieHandler.Add(new AktieHandel { Id = nextId++, Navn = "Google", Antal = 8, Pris = 200.00m });
+            aktieHandler.Add(new AktieHandel { Id = nextId++, Navn = "Amazon", Antal = 12, Pris = 180.00m });
         }
 
         public List<AktieHandel> Get(
-            String? navnStart = null,
-            decimal? maxPrice = null,
-            String? sort_by = null)
+            String? navnStart = null, // filter, null = ingen filter
+            decimal? maxPrice = null, // parameter, default value null
+            String? sortBy = null) // sortering, null = ingen sortering
         {
             List<AktieHandel> list = new List<AktieHandel>(aktieHandler);
             if (navnStart != null)
             {
-                list = list.Where(a => a.Navn != null && a.Navn.StartsWith(navnStart, StringComparison.OrdinalIgnoreCase)).ToList();
+                list = list.Where(a => a.Navn != null &&
+                a.Navn.StartsWith(navnStart, StringComparison.OrdinalIgnoreCase)).ToList();
             }
             if (maxPrice != null)
             {
                 list = list.Where(a => a.Pris <= maxPrice).ToList();
             }
-            if (sort_by != null)
+            if (sortBy != null)
             {
-                if (sort_by.Equals("navn", StringComparison.OrdinalIgnoreCase))
+                if (sortBy.Equals("navn", StringComparison.OrdinalIgnoreCase))
                 {
                     list = list.OrderBy(a => a.Navn).ToList();
                 }
-                else if (sort_by.Equals("pris", StringComparison.OrdinalIgnoreCase))
+                else if (sortBy.Equals("pris", StringComparison.OrdinalIgnoreCase))
                 {
                     list = list.OrderBy(a => a.Pris).ToList();
                 }
-                else if (sort_by.Equals("antal", StringComparison.OrdinalIgnoreCase))
+                else if (sortBy.Equals("antal", StringComparison.OrdinalIgnoreCase))
                 {
                     list = list.OrderBy(a => a.Antal).ToList();
                 }
